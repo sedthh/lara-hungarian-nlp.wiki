@@ -1,0 +1,56 @@
+_**This Wiki page is in Hungarian 🇭🇺**_
+
+Minden intenció elemnek tartalmaznia kell minimum egy `stem` változót, amiben a ragozatlan szótő, morféma kell, hogy álljon **string**ként. 
+
+### Wordclass attribútum
+Az alábbi szófajok adhatók meg a `wordclass` változóban:
+
+| Szófaj | Magyarázat |
+| ---         | ---     |
+| `special` | Alapértelmezett érték. Ebben az esetben semmilyen reguláris kifejezés nem generálódik a szó ragozott formáinak megtalálásához. Egy az egyben történő szóbeli egyezés esetén ad csak találatot. Alapértelmezetten nem tesz különbséget a kis-, és nagybetűk között. |
+| `noun` | Főnevek esetén alkalmazandó. |
+| `verb` | Igék esetén alkalmazandó. Alapértelmezetten a gyakori igekötők automatikusan hozzáadódnak a 'prefix' listához. |
+| `adjective` | Melléknevek esetén alkalmazandó. Alapértelmezetten a 'leg' és 'legesleg' fokozások hozzáadódnak a 'prefix' listához. |
+| `regex` | Saját reguláris kifejezések megadásához használható (alapértelemzetten r'\b' kapcsolók közé fog kerülni a stringként megadott definíció). Ebben az esetben nem ajánlott további tulajdonságok definiálása. Alapértelmezetten nem tesz különbséget a kis-, és nagybetűk között. | 
+| `emoji` | Emojik kinyeréséhez alkalmazandó. Ebben az esetben sem ajánlott további tulajdonságok definiálása. | 
+
+Az NLTK tagsetjével való kompatibilitás megőrzéséhez ADJ, NOUN és VERB érétékek is megadhatóak.
+
+### Találati pontosság növelése
+
+Chatbotokkal történő kommunikáció esetén a felhasználók ritkán figyelnek a helyesírásra. Emiatt az osztály a találatok során engedékenyebb: a megadott Intents elemet és annak valamilyen lehetséges **elgépelt** formáját is keresni fogja a szövegben. A találatok finomítása érdekében tehát a megadott tulajdonságok alapján generálódik egy **alapértelmezett** és egy **elgépelt** forma is, amit az osztály két különböző, helyes találtként értékelhet. Az **elgépelt**forma az **alapértelmezetten** megadott formából jön létre: 
+- Az osztály kicseréli az ékezetes betüket az ékezet nélküli megfelelőire (távolabb->tavolabb).
+- Az egymás után egynél többször megjelenő karakterekből az ismétlődéseket törli (tavolabb->tavolab). 
+- Engedélyezi két karakter felcserélését, mint helyesírási hibát, amennyiben az nem az első vagy az utolsó karakter (tavolab -> tavloab).
+- Amennyiben a `stem` szóközt tartalmazott, az egybeírt vagy kötőjellel írt formákat is elfogadja (jó éjt->joejt). 
+
+Az **elgépelt** formák segítségével egyes, speciális ragozott alakok könnyebben detektálhatóak (ékezetessé vált vagy megváltozott szótöveket is detektálhatunk velük). 
+Az **elgépelt** formákat az osztály nem az eredeti, hanem egy hasonló logika alapján átalakított szöveggel veti össze találatokért. 
+
+### További attribútumok
+
+Amennyiben valamelyik tulajdonság (a `stem` kulcson kívül) nincs megadva, a hozzátartozó alapértelmezett értéket fogja kapni az Intents objektum eleme. 
+
+A `typo_` előtagú változók az előtag nélküli párjaikból, automatikusan generálódnak, definiálásuk csak nagyon ritka esetekben indokolt. A `typo_` előtagú változók a gyakori elgépelések (dupla karakterek helyett csak egy gépelése, ékezetek elhagyása, két karakter felcserélése, vagy ragozás folyamán ékezetessé vált szótövek, stb.) esetén is találatot ad(hat)nak.
+
+| Tulajdonság | Alapértelmezett érték | Magyarázat |
+| ---         | ---     | ---     |
+| `score` | 1 (0 ha `with` elem is definiálva van) | Minden **alapértelemzett** találat esetén a megadott értékkel növeli meg az intenció pontszámát. Egy intencióra, ha egyszerre található meg **alapértelmezett** és **elgépelt** találat a szövegen belül, akkor kiértékeléskor a `score` és a `typo_score` együttes értékét kapja az intenció. |
+| `prefix` |  [] (de `wordclass`:"verb" esetén gyakori igekötőket, `wordclass`:"adjective" esetén a leg és legesleg előtagokat fogja tartalmazni) | Keresendő előtagok string **list**ája. Összetett főneveknél is alkalmazható. |
+| `affix` |  [] | Az elfogadott utótagok string **list**ája. Összetett szavaknál használandó. Vigyázzunk arra, hogy a **list**ában olyan további elemeket adjunk meg, amelyek nem változtatják meg a szófajt. |
+| `match_stem` |  True | **Boolean** érték, ami azt adja meg, hogy a  `stem` változóban megadott morfémát önmagában állva is elfogadja-e az osztály találatként. **False** esetén csak a ragozott alakokat, "affix"-szel álló alakokat és "prefix"-szel álló alakokat fogad el. |
+| `with` | [] | További intenció **dictionary**k definiálhatóak az együttjárások pontozásához. Csak egy mélységig ellenőriz az osztály, tehát az itt deklarált további intenciók `with` tulajdonságait már nem veszi figyelembe pontozásnál. Amennyiben az eredeti `stem` nem lett megtalálva, az itt megtalált, további `stem` deklarációk sem lesznek figyelembe véve. |
+| `without` | [] | További intenció **dictionary**k definiálhatóak, amelyek megtalálásakor a tulajdonos intenció nem kap pontot (függetlenül attól, hogy milyen értékű `score` volt hozzá beállítva). Szintén csak egy mélységig ellenőriz. |
+| `ignorecase` | True | Figyelmen kívül hagyja-e a kis-, és nagybetűk közötti különbséget a `stem` változóban. Hasznos tulajdonnevek vagy mozaikszavak megadásánál. |
+| `boundary` | True (`wordclass`:"emoji" esetén False) | Ritka esetekben, speciális "regex" stem deklarálásánál lehet hasznos: ha True, akkor a deklarációt r'\b' kapcsolók közé teszi automatikusan, egyébként nem teszi hozzá a plusz reguláris kifejezést. |
+
+**Elgépelt** megfelelőhöz tartozó, automatikusan generált attribútumok (ezek manuálisan felülírhatók deklarációkor, azon ritka esetekben, amikor indokolt) :
+
+| Tulajdonság | Alapértelmezett érték | Magyarázat |
+| ---         | ---     | ---     |
+| `typo_stem` | `stem` alapján automatikusan generált | **Elgépelt** szótő, ami megkönnyíti egyes esetekben a találatot. A `typo_score` az erre való találat esetén nő. |
+| `typo_score` |  `score` értéke | Minden **elgépelt** találat esetén a megadott értékkel növeli meg az intenció `typo_score` pontszámát. Egy intencióra, ha egyszerre található meg **alapértelmezett** és **elgépelt** találat a szövegen belül, akkor kiértékeléskor a `score` és a `typo_score` együttes értékét kapja az intenció. |
+| `typo_prefix` |  `wordclass` beállításoktól függ, egyéni `prefix` megadása esetén alapértelmezetten az egyéni `prefix` **list**ából generálódik | Keresendő **elgépelt** előtagok string **list**ája. Összetett főneveknél is alkalmazható. |
+| `typo_affix` |  [], egyéni `affix` megadása esetén alapértelmezetten az egyéni `affix` **list**ából generálódik | Az elfogadott **elgépelt** utótagok string **list**ája. Összetett szavaknál használandó. |
+
+A megadott tulajdonságok alapján, inicializáláskor generálódik még egy nem definiálható `pattern` és `typo_pattern` attribútum is, ami egy-egy gyorsítótárazott reguláris kifejezést tartalmaz a szövegen belüli kereséshez.
