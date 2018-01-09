@@ -1,13 +1,13 @@
-Welcome to the Lara Wiki Page.
+Welcome to the Lara Wiki Page. Wiki articles marked with 🇭🇺 are in Hungarian language.
 
 ## Quick start
 - [Getting Started](https://github.com/sedthh/lara-hungarian-nlp/wiki/Getting_started/)
-- [Intents Class Examples](https://github.com/sedthh/lara-hungarian-nlp/wiki/Intents_examples/)
+- [Intents Class Examples 🇭🇺](https://github.com/sedthh/lara-hungarian-nlp/wiki/Intents_examples/)
 - [Extract Class Examples](https://github.com/sedthh/lara-hungarian-nlp/wiki/Extract_examples/)
 - [Chatbot Examples](https://github.com/sedthh/lara-hungarian-nlp/wiki/Chatbot_examples/)
 
 ## Documentation
-- [About the Intents Class](https://github.com/sedthh/lara-hungarian-nlp/wiki/Intents/) (lara.parser)
+- [About the Intents Class 🇭🇺](https://github.com/sedthh/lara-hungarian-nlp/wiki/Intents/) (lara.parser)
 - [About the Extract Class](https://github.com/sedthh/lara-hungarian-nlp/wiki/Extract/) (lara.parser)
 - [List of NLP functions](https://github.com/sedthh/lara-hungarian-nlp/wiki/NLP/) (lara.nlp)
 - [The Tippmix Stemmer Explained](https://github.com/sedthh/lara-hungarian-nlp/wiki/Tippmix/) (lara.tippmix)
