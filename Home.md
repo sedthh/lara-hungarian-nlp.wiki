@@ -14,4 +14,4 @@ Welcome to the Lara Wiki Page. Wiki articles marked with 🇭🇺 are in Hungari
 - [List of Common Entities](https://github.com/sedthh/lara-hungarian-nlp/wiki/Entities/) (lara.entities)
 
 ## Participating in development
-Feel free to use Lara in your Hungarian Chatbot solutions. You can always initialize a pull request or submit a new [issue]((https://github.com/sedthh/lara-hungarian-nlp/issues/new) to let us know about a bug. For functions yet to be implemented, see the [to do list](https://github.com/sedthh/lara-hungarian-nlp/wiki/To_do/) .
+Feel free to use Lara in your Hungarian Chatbot solutions. You can always initialize a pull request or submit a new [issue](https://github.com/sedthh/lara-hungarian-nlp/issues/new) to let us know about a bug. For functions yet to be implemented, see the [to do list](https://github.com/sedthh/lara-hungarian-nlp/wiki/To_do/) .
