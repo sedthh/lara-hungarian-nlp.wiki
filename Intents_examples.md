@@ -17,7 +17,7 @@ print(alma_test.match("Mikor szedjük le a pirosabb almákat?"))
 >>> {'alma': 1, 'szed': 2, 'piros': 2}
 ```
 
-*A pontozásnál az 'alma' csak 1 pontot kapott, ugyanis nem a megadott szótövet sikerült megtalálni, hanem annak egy megváltozott formáját. A pontozás működéséről és megváltoztatásáról bővebben lejjebb.*
+*A pontozásnál az 'alma' csak 1 pontot kapott, ugyanis nem a megadott szótövet sikerült megtalálni, hanem annak egy megváltozott formáját. A definiálható attribútumokról és a pontozás működéséről [a dokumentációban olvashatsz bővebben](https://github.com/sedthh/lara-hungarian-nlp/wiki/Intents/).
 
 *A szótövek mellett elő-, és utótagok is definiálhatók lista elemként. Igék (verb) definiálása esetén az alapértelmezett előtagok a gyakori igekötők.*
 ```python
