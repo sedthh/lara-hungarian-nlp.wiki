@@ -1,5 +1,9 @@
 _**This Wiki page is in Hungarian 🇭🇺**_
 
+Ez a szócikk a lara.parser.Intents() osztály használatát mutatja be, amellyel megadhatunk olyan szavakat, melyek ragozott formáit akarjuk megtalálni egy szövegben. 
+
+## Intents elemek definiálása
+
 Minden intenció elemnek tartalmaznia kell minimum egy `stem` változót, amiben a ragozatlan szótő, morféma kell, hogy álljon **string**ként. 
 
 ### Wordclass attribútum
@@ -54,3 +58,39 @@ A `typo_` előtagú változók az előtag nélküli párjaikból, automatikusan 
 | `typo_affix` |  [], egyéni `affix` megadása esetén alapértelmezetten az egyéni `affix` **list**ából generálódik | Az elfogadott **elgépelt** utótagok string **list**ája. Összetett szavaknál használandó. |
 
 A megadott tulajdonságok alapján, inicializáláskor generálódik még egy nem definiálható `pattern` és `typo_pattern` attribútum is, ami egy-egy gyorsítótárazott reguláris kifejezést tartalmaz a szövegen belüli kereséshez.
+
+## Intents elemek keresése a szövegben
+
+A lara.parser.Intents() osztály publikus funkciói az alábbiak:
+```python
+from lara import parser
+example	= parser.Intents()
+```
+
+| Funkció | Leírás |
+| ---         | ---     |
+| `example.match(text="...")` | Egyezések keresése a megadott szövegben. Egy **dictionary**-vel tér vissza, amely `"intent" : score` párokat tartalmaz, olyan elemekből, ahol a `score` 0-nál nagyobb volt. |
+| `example.match_set(text="...")` | Ugyanaz, mint az előző, de **set**-tel tér vissza. Kevesebb erőforrást használ, mert 0-nál magasabb `score` után továbblép a következő elemre. |
+| `example.match_best(text="...",[n=1])`  | Egy olyan**dictionary**-vel tér vissza, ami csak az utolsó `n` legnagyobb `score`-ral rendelkező értékpárt tartalmazza. Ha kevesebb, mint `n` elem lett megtalálva, akkor mindet visszaadja. Azonos `score`-ú elemek esetén nem ajánlott a használata. |
+| `example.clean(text="...")` | Eltávolítja az egyező részeket a szövegből. Figyelembe veszi mind a `with`, mind a `without` deklarációkat, de az itt megadott elemeket nem távolítja el. A `score` értékeket nem veszi figyelembe törlésnél, csak a találat meglétét. |
+
+A megadott intenciók alapértelmezetten még feldolgozódnak úgy, hogy biztosan használhatóak legyenek az egyezések keresésénél. 
+
+| További funkciók| Leírás |
+| ---         | ---     |
+| `example.add(new_intents={})` | További intenciók hozzáadása a meglévőkhöz (a + összeadás hívásával megegyező funkció). A teljesen megegyező duplikációkat nem veszi figyelembe. |
+| `example.raw(new_intents)` | Optimalizációhoz ajánlott. Felülírja az eddigi intenciókat az itt megadottakkal, mely elemeket már nem dolgoz fel. Megadható intenciókat tartalmazó (előzőleg deklarált és feldolgozott) **dictionary**, **string** vagy létező Intents() osztály példánya. |
+| `example.flush()` | Az Intents() osztály önmagát optimalizálja azzal, hogy előzőleg megtalált egyezéseket gyorsítótáraz. Ez a statikus gyorsítótár ezzel a funkcióval törölhető. |
+
+Az str(), repr(), len() funkciók, logikai műveletek (== és !=) valamint az összeadás szintén implementálva vannak.
+
+A konstruktor meghívható intenciókkal vagy további feldolgozást nem igénylő, raw intenciókkal is.
+```python
+	def __init__(self, new_intents={}, is_raw=False):		
+		self.intents	= {}
+		if new_intents:
+			if is_raw:
+				self.raw(new_intents)
+			else:
+				self.add(new_intents)
+```
