@@ -1,6 +1,6 @@
 _**This Wiki page is in Hungarian 🇭🇺**_
 
-Ez a szócikk a lara.parser.Intents() osztály használatát mutatja be, amellyel megadhatunk olyan szavakat, melyek ragozott formáit akarjuk megtalálni egy szövegben. 
+Ez a szócikk a lara.parser.Intents() osztály használatát mutatja be, amellyel megadhatunk olyan szavakat, melyek ragozott formáit akarjuk megtalálni egy szövegben. További példákat [ezen a lapon találsz](https://github.com/sedthh/lara-hungarian-nlp/wiki/Intents_examples/).
 
 ## Intents elemek definiálása
 
