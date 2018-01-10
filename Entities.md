@@ -1,0 +1,43 @@
+Some intents and entities are used regularly. **Lara** offers built in Intents to make Chatbot development and named-entity recognition easier.
+
+```python
+from lara import parser, entities
+
+match_common	= parser.Intents(entities.common()).match_set("Köszönöm szépen!")
+print(match_common)
+	
+>>> {"thx"}
+```
+
+| Collection | Matches the following | Possible intents returned |
+| ---         | ---     | ---     |
+| `lara.entities.common()` | Common entities for Chatbot conversations | `yes, no, hi, bye, thx, pls, welks, sorry, lol, command, question, conditional, profanity` |
+| `lara.entities.commands()` | Common menu commands for Chatbot conversations | `ok, cancel, next, back, save, open, delete, exit, options, menu, login, logout, error, search` |
+| `lara.entities.counties()` | Hungarian counties and county seats | `bacs-kiskun, baranya, bekes, borsod-abauj-zemplen, csongrad, fejer, gyor-moson-sopron, hajdu-bihar, heves, jasz-nagykun-szolnok, komarom-esztergom, nograd, pest, somogy, szabolcs-szatmar-bereg, tolna, vas, veszprem, zala` |
+| `lara.entities.dow()` | Days of the week. Will also match `hetvege` or `hetkoznap` when matching a day. | `ma, holnap, holnaputan, tegnap, tegnapelott, hetfo, kedd, szerda, csutortok, pentek, szombat, vasarnap, hetkoznap, hetvege` |
+| `lara.entities.smalltalk()` | Common small talk topics | `well_done, user_love, user_flirting, user_bored, user_happy, user_sad, user_friend, how_are_you, about_name, about_you, about_creator, about_look, about_age, about_location, about_family, about_software, about_thoughts, are_you_a_robot, are_you_hungry, are_you_thirsty, are_you_busy, are_you_lying, can_you_hear_me, weather, news, joke` |
+| `lara.entities.popculture()` | Common cyberpunk/Sci-Fi android/robot/AI pop culture references | `turing, matrix, terminator, mrrobot, bladerunner, spaceodyssey, starwars, drwho, undertale, portal, mgs, systemshock, deusex, jarvis, google, alexa, siri, cortana, gits, dragonball, evangelion, flcl, cowboybebop, megaman, chobits, kizunaai, hatsunemiku, astroboy, onepunchman, doraemon, her, tron` |
+| `lara.entities.emoji()` | Matches common smileys and emojis and returns the type of feelings they represent instead | `happy, sad, like, dislike, love, wow, angry, scared, confused` |
+
+Some named entities (commands and smalltalk) might give false positive if used out of context. It is recommended that you build your Chatbot in a way, that responding to more important intents has a higher priority. 
+
+You can also remove matched entities and process the remaining parts of the text:
+```python
+from lara import parser, entities
+
+user_text	= 'Szia, köszönöm szépen a pizzát!'
+
+match_common	= parser.Intents(entities.common()).match_set(user_text)
+print(match_common)
+	
+if match_common:
+	# vegyük ki a már megtalált részeket
+	clean_user_text	= parser.Intents(entities.common()).clean(user_text)
+	remainder	= parser.Extract(clean_user_text)
+	print(' '.join(remainder.tokenizer())) # maradék szöveg
+else:
+	print(user_text) # nem fogja kiírni
+
+>>> {'hi', 'thx'}
+>>> a pizzát
+```
