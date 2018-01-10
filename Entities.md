@@ -1,13 +1,16 @@
-Some intents and entities are used regularly. **Lara** offers built in Intents to make Chatbot development and named-entity recognition easier.
+Some intents and entities are used regularly. **Lara** offers built in Intents to make Chatbot development and named-entity recognition easier. The functions in this library all return a dictionary of intents, that can be used for initializing a `lara.parser.Intents()` class copy.
 
 ```python
 from lara import parser, entities
 
-match_common	= parser.Intents(entities.common()).match_set("Köszönöm szépen!")
+match_common	= parser.Intents( entities.common() ).match_set("Köszönöm szépen!")
 print(match_common)
 	
 >>> {"thx"}
 ```
+
+Synonyms of certain expressions will be matched as a single intent, so you only have to check for their existence when developing a Chatbot. For instance, "szia", "helló" and "jó napot" will all be matched as `{"hi"}` with the `lara.entities.common()` Intents dictionary. 
+
 
 | Collection | Matches the following | Possible intents returned |
 | ---         | ---     | ---     |
