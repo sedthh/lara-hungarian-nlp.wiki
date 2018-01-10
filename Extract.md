@@ -1,4 +1,4 @@
-The `lara.parser.Extract()` class lets you easily process short texts for further analysis. 
+The `lara.parser.Extract()` class lets you easily process short texts for further analysis. You can find further examples [here](https://github.com/sedthh/lara-hungarian-nlp/wiki/Extract_examples/).
 
 ```python
 from lara import parser
