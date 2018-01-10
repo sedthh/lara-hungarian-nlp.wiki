@@ -30,3 +30,5 @@ Wiki articles marked with 🇭🇺 are in Hungarian language.
 
 ## Participating in development
 Feel free to use Lara in your Hungarian Chatbot solutions. You can always initialize a pull request or submit a new [issue](https://github.com/sedthh/lara-hungarian-nlp/issues/new) to let us know about a bug. For functions yet to be implemented, see the [to do list](https://github.com/sedthh/lara-hungarian-nlp/wiki/To_do/) .
+
+If you use **Lara** in one of your Chatbot projects, [let us know](https://github.com/sedthh/lara-hungarian-nlp/wiki/Projects)!
