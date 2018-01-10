@@ -1,4 +1,4 @@
-The Extract class allows the extraction of common entities from a given string.
+The Extract class allows simple text processing. You can read more about it in the [documentation](https://github.com/sedthh/lara-hungarian-nlp/wiki/Extract/).
 
 ```python
 from lara import parser
