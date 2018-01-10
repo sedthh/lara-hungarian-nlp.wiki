@@ -1,5 +1,19 @@
 Welcome to the Lara Wiki Page. Wiki articles marked with 🇭🇺 are in Hungarian language.
 
+```python
+from lara import parser
+
+szoveg		= "Ezen a wikilapon a Lara használatáról olvashatsz."
+tartalom	= {
+	"wiki"	: [{"stem":"wiki","affix":["pédia","cikk","lap","oldal"],"wordclass":"noun"}],
+	"read"	: [{"stem":"olvas","wordclass":"verb"}]
+}
+egyezes		= parser.Intents(tartalom).match_set(szoveg)
+print(egyezes)
+
+>>> {'read', 'wiki'}
+```
+
 ## Quick start
 - [Getting Started](https://github.com/sedthh/lara-hungarian-nlp/wiki/Getting_started/)
 - [Intents Class Examples 🇭🇺](https://github.com/sedthh/lara-hungarian-nlp/wiki/Intents_examples/)
