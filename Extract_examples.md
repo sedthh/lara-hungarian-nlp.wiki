@@ -32,9 +32,9 @@ args			= commands[1]	# list
 	
 if func:
 	if func == 'ping':
-		print('pong')
+		print('pong') # nem íródik ki
 	elif func == 'echo':
-		print(' '.join(args))
+		print(' '.join(args)) # az args valójában egy lista
 else:
 	print('Parancs nélküli üzenet') # nem íródik ki
 
