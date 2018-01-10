@@ -82,9 +82,9 @@ A példány létrejöttekor az alábbi funkciók érhetők el:
 
 | Funkció | Leírás |
 | ---         | ---     |
-| `example.match(text="...")` | Egyezések keresése a megadott szövegben. Egy **dictionary**-vel tér vissza, amely `"intent" : score` párokat tartalmaz, olyan elemekből, ahol a `score` 0-nál nagyobb volt. |
+| `example.match(text="...",[zeros=False])` | Egyezések keresése a megadott szövegben. Egy **dictionary**-vel tér vissza, amely `"intent" : score` párokat tartalmaz, olyan elemekből, ahol a `score` 0-nál nagyobb volt. Ha a `zeros` értéke True, akkor a nullás `score`-t kapott elemek is benn maradnak a **dictionary**-ben. |
 | `example.match_set(text="...")` | Ugyanaz, mint az előző, de **set**-tel tér vissza. Kevesebb erőforrást használ, mert 0-nál magasabb `score` után továbblép a következő elemre. |
-| `example.match_best(text="...",[n=1])`  | Egy olyan**dictionary**-vel tér vissza, ami csak az utolsó `n` legnagyobb `score`-ral rendelkező értékpárt tartalmazza. Ha kevesebb, mint `n` elem lett megtalálva, akkor mindet visszaadja. Azonos `score`-ú elemek esetén nem ajánlott a használata. |
+| `example.match_best(text="...",[n=1])`  | Egy olyan **dictionary**-vel tér vissza, ami csak az utolsó `n` legnagyobb `score`-ral rendelkező értékpárt tartalmazza. Ha kevesebb, mint `n` elem lett megtalálva, akkor mindet visszaadja. Azonos `score`-ú elemek esetén nem ajánlott a használata. |
 | `example.clean(text="...")` | Eltávolítja az egyező részeket a szövegből. Figyelembe veszi mind a `with`, mind a `without` deklarációkat, de az itt megadott elemeket nem távolítja el. A `score` értékeket nem veszi figyelembe törlésnél, csak a találat meglétét. |
 
 A megadott intenciók alapértelmezetten még feldolgozódnak úgy, hogy biztosan használhatóak legyenek az egyezések keresésénél. 
