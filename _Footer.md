@@ -1,2 +1,2 @@
 ***
-[Home](https://github.com/sedthh/lara-hungarian-nlp/wiki/)
+[Code](https://github.com/sedthh/lara-hungarian-nlp/) | [Wiki Home](https://github.com/sedthh/lara-hungarian-nlp/wiki/)
