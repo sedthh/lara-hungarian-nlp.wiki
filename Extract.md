@@ -16,11 +16,12 @@ Some functions will not just find certain strings in the given text, but also no
 | `example.urls()` | Returns a list of extracted valid URLs. | |
 | `example.smileys()` | Returns a list of extracted common smileys (does not return emojis). | |
 | `example.digits([n=0, normalize=True])` | Returns digits with n places (or all digits if `n`<=0). Allows spaces, dots, commas and hyphens to be in between the digits. | Normalized output will only return the digits without any special characters between them (for example: '00-00' would return '0000' for `n=4` in this case). |
-| `example.numbers([decimals=True])` | Returns all possible numbers as `list` of `float`s if `decimals` is `True`. Returns only valid integers otherwise as `list` of `int`s. | |
-| `example.percentages([normalize=True])` | Returns all possible percentages as `list` of strings. | ",7 %" would be "0.7%" if normalized. | 
-| `example.dates()` | Returns matches for different valid Hungarian date formats like: 2017.12.31, 17/12/31-én, december 31. | _TODO: normalized function coming soon_ |
-| `example.durations()` | Returns matches for time intervals, where a number is followed by a duration: 3 napig, 4.5 perc múlva  | _TODO: normalized function coming soon_ |
-| `example.currencies()` | Returns matches for common money formats like: $5.000, 5 000 dollár, 5000.- | _TODO: normalized function coming soon_ |
+| `example.numbers([decimals=True])` | Returns list of possible numbers as `float`s if `decimals` is `True`. Returns only valid integers otherwise as `list` of `int`s. | |
+| `example.percentages([normalize=True])` | Returns list of possible percentages as strings. | ",7 %" would be "0.7%" if normalized. | 
+| `example.phone_numbers([normalize=True])` | Returns list of valid Hungarian phone numbers. | All phone numbers would be converted to +36 XX 1234567 or +36 X 1234567 format if normalized. | 
+| `example.dates()` | Returns matches for different valid Hungarian date formats like: 2017.12.31, 17/12/31-én, december 31. | _TODO: normalizer function coming soon_ |
+| `example.durations()` | Returns matches for time intervals, where a number is followed by a duration: 3 napig, 4.5 perc múlva  | _TODO: normalizer function coming soon_ |
+| `example.currencies()` | Returns matches for common money formats like: $5.000, 5 000 dollár, 5000.- | _TODO: normalizer function coming soon_ |
 | `example.commands()` | **Not to be confused with the commands entity.** If a message starts with the \\ character, it will return the following command and the array of arguments as a tuple. If no arguments are given, the array of arguments will be empty in the tuple. If no command was found (string does not start with \\) it will return a tuple with an empty string and an empty array `('',[])` . Useful for detecting commands sent to a Chatbot. | |
 | `example.emojis()` | Returns list of extracted emojis. 👌 | |
 
