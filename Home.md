@@ -1,12 +1,13 @@
 ```python
 from lara import parser
 
-szoveg		= " Üdvözöllek! Ezen a wikilapon a Lara használatáról olvashatsz! "
+koszonto	= " Üdvözöllek! Ezen a wikilapon a Lara használatáról olvashatsz! "
+
 tartalom	= {
-	"wiki"	: [{"stem":"wiki","affix":["pédia","cikk","lap","oldal"],"wordclass":"noun"}],
-	"read"	: [{"stem":"olvas","wordclass":"verb"}]
+	"wiki"	: [{"stem":"wiki", "affix":["pédia","cikk","lap","oldal"], "wordclass":"noun"}],
+	"read"	: [{"stem":"olvas", "wordclass":"verb"}]
 }
-egyezes		= parser.Intents(tartalom).match_set(szoveg)
+egyezes		= parser.Intents(tartalom).match_set(koszonto)
 print(egyezes)
 
 >>> {'read', 'wiki'}
