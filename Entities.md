@@ -1,4 +1,4 @@
-Some intents and entities are used regularly. **Lara** offers built in Intents to make Chatbot development and named-entity recognition easier. The functions in this library all return a dictionary of intents, that can be used for initializing a `lara.parser.Intents()` class copy.
+Some intents and entities are used regularly. **Lara** offers built in Intents to make Chatbot development and named-entity recognition easier. The functions in this library all return a dictionary of intents, that can be used for initializing a `lara.parser.Intents()` class copy. You can think of this feature as a way to get built-in intents.
 
 ```python
 from lara import parser, entities
