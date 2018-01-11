@@ -11,7 +11,7 @@ Some functions will not just find certain strings in the given text, but also no
 
 | Function | Description | Normalized output |
 | ---         | ---     | ---     |
-| `example.hashtags()` | Returns a list of extracted #hashtags. | |
+| `example.hashtags([normalize=True])` | Returns a list of extracted #hashtags. | All hashtags will be converted to lower case if normalized. |
 | `example.mentions()` | Returns a list of extracted @mentions. | |
 | `example.urls()` | Returns a list of extracted valid URLs. | |
 | `example.smileys()` | Returns a list of extracted common smileys (does not return emojis). | |
