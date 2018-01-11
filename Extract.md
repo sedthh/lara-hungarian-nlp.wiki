@@ -18,7 +18,7 @@ example	= parser.Extract(text)
 | `example.dates()` | Returns matches for different valid Hungarian date formats like: 2017.12.31, 17/12/31-én, december 31. |
 | `example.durations()` | Returns matches for time intervals, where a number is followed by a duration: 3 napig, 4.5 perc múlva  |
 | `example.currencies()` | Returns matches for common money formats like: $5.000, 5 000 dollár, 5000.- |
-| `example.commands()` | If a message starts with the \\ character, it will return the following command and the array of arguments as a tuple. If no arguments are given, the array of arguments will be empty in the tuple. If no command was found (string does not start with \\) it will return a tuple with an empty string and an empty array `('',[])` . Useful for detecting commands sent to a Chatbot. |
+| `example.commands()` | **Not to be confused with the commands entity.** If a message starts with the \\ character, it will return the following command and the array of arguments as a tuple. If no arguments are given, the array of arguments will be empty in the tuple. If no command was found (string does not start with \\) it will return a tuple with an empty string and an empty array `('',[])` . Useful for detecting commands sent to a Chatbot. |
 | `example.emojis()` | Returns list of extracted emojis. 👌 |
 | `example.tokenizer()` | Returns words in text as a list. Note that this function only uses regular expressions. |
 | `example.number_of_words()` | Returns number of words in text, based on the words received from the tokenizer function. |
