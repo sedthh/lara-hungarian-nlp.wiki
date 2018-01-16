@@ -93,7 +93,6 @@ A megadott intenciók alapértelmezetten még feldolgozódnak úgy, hogy biztosa
 | ---         | ---     |
 | `example.add(new_intents={})` | További intenciók hozzáadása a meglévőkhöz (a + összeadás hívásával megegyező funkció). A teljesen megegyező duplikációkat nem veszi figyelembe. |
 | `example.raw(new_intents)` | Optimalizációhoz ajánlott. Felülírja az eddigi intenciókat az itt megadottakkal, mely elemeket már nem dolgoz fel. Megadható intenciókat tartalmazó (előzőleg deklarált és feldolgozott) **dictionary**, **string** vagy létező Intents() osztály példánya.  |
-| `example.flush()` | Az Intents() osztály önmagát optimalizálja azzal, hogy előzőleg megtalált egyezéseket gyorsítótáraz. Ez a statikus gyorsítótár ezzel a funkcióval törölhető. |
 
 Az str(), repr(), len() funkciók, logikai műveletek (== és !=) valamint az összeadás szintén implementálva vannak.
 
