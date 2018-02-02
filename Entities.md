@@ -3,7 +3,7 @@ Some intents and entities are used regularly. **Lara** offers built in Intents t
 ```python
 from lara import parser, entities
 
-match_common	= parser.Intents( entities.common() ).match_set("Köszönöm szépen!")
+match_common	= parser.Intents( entities.common() ).match_set("Köszönöm szépen a finom ebédet!")
 print(match_common)
 	
 >>> {"thx"}
