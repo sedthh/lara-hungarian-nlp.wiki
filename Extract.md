@@ -21,8 +21,8 @@ It is in some cases recommended to use the `convert_numbers()` function to conve
 | `example.hashtags([normalize=True])` | Returns `list` of extracted #hashtags. | All hashtags will be converted to lowercase if normalized. |
 | `example.mentions()` | Returns `list` of extracted @mentions. | |
 | `example.numbers([decimals=True])` | Returns `list` of possible numbers as `float`s if `decimals` is `True`. Returns only valid integers otherwise as `list` of `int`s. | |
-| `example.percentages([normalize=True])` | Returns `list` of possible percentages as `string`s. | ",7 %" would be "0.7%" if normalized. |
-| `example.phone_numbers([normalize=True])` | Returns `list` of valid Hungarian phone numbers. | All phone numbers would be converted to +36 XX 1234567 or +36 X 1234567 format if normalized. | 
+| `example.percentages([normalize=True])` | Returns `list` of possible percentages as either `string`s or `float`s. | ",7 %" would be 0.007 if normalized. |
+| `example.phone_numbers([normalize=True])` | Returns `list` of valid Hungarian phone numbers. | All phone numbers would be converted to +36 XX 1234567 or +36 XX 1234567 format if normalized. | 
 | `example.smileys()` | Returns a `list` of extracted common smileys (does not return emojis). | |
 | `example.times([normalize=True,current=-1])` | Returns `list` of valid times. Hours and minutes must be numbers. Takes current time into account to solve ambiguous declarations. (You can turn this feature off, by setting `current=0` or override the user's datetime by passing your own hour value, like `current=23`) | If normalized, "holnap délután háromnegyed 2 után 2 perccel" would return "13:47" |
 | `example.urls()` | Returns `list` of extracted valid URLs. | |
@@ -32,7 +32,7 @@ Other functions for text processing:
 
 | Function | Description |
 | ---         | ---     |
-| `example.convert_numbers()` | Returns string where (Hungarian) string representation of numbers are replaced with the digits they represent. For example: `ezer éve` becomes `1000 éve`. |
+| `example.convert_numbers()` | Returns string where (Hungarian) string representation of numbers are replaced with the digits they represent. For example: `ezer éve` becomes `1000 éve`. _TODO: actually write this function_ |
 | `example.hasDigits()` | `True` if text contains any digits, `False` otherwise. |
 | `example.number_of_words()` | Returns number of words in text, based on the words received from the tokenizer function. |
 | `example.tokenizer()` | Returns words in text as a list. Note that this function only uses regular expressions. |
