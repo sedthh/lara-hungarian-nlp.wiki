@@ -22,7 +22,7 @@ Some functions will automatically convert Hungarian word representations of numb
 | `example.emojis()` | Returns `list` of extracted emojis. 👌 | | |
 | `example.hashtags([normalize=True])` | Returns `list` of extracted #hashtags. | All hashtags will be converted to lowercase if normalized. | |
 | `example.mentions()` | Returns `list` of extracted @mentions. | | |
-| `example.numbers([decimals=True])` | Returns `list` of possible numbers (both integers and floats) as `float`s if `decimals` is `True`. Returns only **valid** integers otherwise as `list` of `int`s. | | |
+| `example.numbers([decimals=True,convert=True])` | Returns `list` of possible numbers (both integers and floats) as `float`s if `decimals` is `True`. Returns only **valid** integers otherwise as `list` of `int`s. | | Numbers declared as words are also returned. |
 | `example.percentages([normalize=True])` | Returns `list` of possible percentages as either `string`s or `float`s (100%, 50,00 %, 123.45 %). | ",7 %" would be 0.007 if normalized. | |
 | `example.phone_numbers([normalize=True,convert=True])` | Returns `list` of valid Hungarian phone numbers (20/123 4567, (06 20) 123/4567) | All phone numbers would be converted to +36 XX 1234567 or +36 X 1234567 format if normalized. | "a számom: harminc 123-4567" would return ['+36 30 1234567'] if both normalize and convert are `True` |
 | `example.smileys()` | Returns a `list` of extracted common ASCII smileys (does not match emojis). | | |
