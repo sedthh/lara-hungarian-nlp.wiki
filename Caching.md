@@ -1,6 +1,6 @@
 The _results_ of most regular expressions, used by Lara (lara.parser Intents and lara.parser Extract classes) are cached. However, you can still speed the process up by:
 - Not calling the same functions multiple times, but saving their output in memory (as the function's outputs themselves are not cached).
-- Use match_set() instead of match() for Intents if you only want to find occurrences, but the score is irrelevant for you.
+- Use `match_set()` instead of `match()` for Intents if you only want to find occurrences, but the score is irrelevant for you.
 - Using raw forms for Intents declaration. The **dict** passed to the instance of the Intents class during initiation is updated to inherit both the missing default values and the generated regular expressions to match the declared stems:
 
 ```python
