@@ -22,6 +22,7 @@ Wiki articles marked with 🇭🇺 are in Hungarian language.
 - [List of NLP functions](https://github.com/sedthh/lara-hungarian-nlp/wiki/NLP/) (lara.nlp)
 - [The Tippmix Stemmer Explained](https://github.com/sedthh/lara-hungarian-nlp/wiki/Tippmix/) (lara.tippmix)
 - [List of Common Entities](https://github.com/sedthh/lara-hungarian-nlp/wiki/Entities/) (lara.entities)
+- [Advanced Caching](https://github.com/sedthh/lara-hungarian-nlp/wiki/Caching/)
 
 ## Examples
 - [Intents Class Examples](https://github.com/sedthh/lara-hungarian-nlp/wiki/Intents_examples/) 🇭🇺
