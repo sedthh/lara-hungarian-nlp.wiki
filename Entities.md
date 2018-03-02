@@ -45,3 +45,7 @@ else:
 >>> {'hi', 'thx'}
 >>> a pizzát
 ```
+
+It is recommended that you check and allow **similar entities** as valid answers based on the current context. 
+
+For instance: users might use either `commands.pause`, `commands.stop`, `commands.mute` or `commands.exit` when trying to pause a media playback. Answers like `common.yes` and `common.no` are also commonly used instead of `commands.ok` or `commands.cancel`. Make sure you handle them all accordingly. 
