@@ -4,7 +4,7 @@ Ez a szócikk a lara.parser.Intents() osztály használatát mutatja be, amellye
 
 ## Intents elemek definiálása
 
-Minden intenció elemnek tartalmaznia kell minimum egy `stem` változót, amiben a ragozatlan szótő, morféma kell, hogy álljon **string**ként. 
+Minden intenció elemnek tartalmaznia kell minimum egy `stem` változót, amiben a ragozatlan szótő, morféma kell, hogy álljon **string**ként.  A `stem` változóban, főnevek és melléknevek esetén a ragozatlan szótövet kell megadni, igék esetén viszont **tőmorfémákat, vagy az E/3 alanyi ragozott**, azaz a legrövidebb formát kell megadni. Tehát `{"stem":"nézni","wordclass":"verb"}` ❌ helyett a `{"stem":"néz","wordclass":"verb"}` ✔️ lesz a helyes!
 
 ### Wordclass attribútum
 Az alábbi szófajok adhatók meg a `wordclass` változóban:
