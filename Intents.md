@@ -23,10 +23,10 @@ Az NLTK tagsetjével való kompatibilitás megőrzéséhez ADJ, NOUN és VERB é
 ### Találati pontosság növelése
 
 Chatbotokkal történő kommunikáció esetén a felhasználók ritkán figyelnek a helyesírásra. Emiatt az osztály a találatok során engedékenyebb: a megadott Intents elemet és annak valamilyen lehetséges **elgépelt** formáját is keresni fogja a szövegben. A találatok finomítása érdekében tehát a megadott tulajdonságok alapján generálódik egy **alapértelmezett** és egy **elgépelt** forma is, amit az osztály két különböző, helyes találtként értékelhet. Az **elgépelt**forma az **alapértelmezetten** megadott formából jön létre: 
-- Az osztály kicseréli az ékezetes betüket az ékezet nélküli megfelelőire (távolabb->tavolabb).
+- Az osztály kicseréli az ékezetes betüket az ékezet nélküli megfelelőire (távolabb->tavolabb) valamint eltávolítja a vesszőket.
 - Az egymás után egynél többször megjelenő karakterekből az ismétlődéseket törli (tavolabb->tavolab). 
-- Engedélyezi két karakter felcserélését, mint helyesírási hibát, amennyiben az nem az első vagy az utolsó karakter (tavolab -> tavloab).
-- Amennyiben a `stem` szóközt tartalmazott, az egybeírt vagy kötőjellel írt formákat is elfogadja (jó éjt->joejt). 
+- Engedélyezi két karakter felcserélését (3-nál hosszabb szavak esetén), mint helyesírási hibát, amennyiben az nem az első vagy az utolsó karakter (tavolab -> tavloab).
+- Amennyiben a `stem` szóközt tartalmazott, az egybeírt vagy kötőjellel írt formákat is elfogadja (jó éjt->joejt).
 
 Az **elgépelt** formák segítségével egyes, speciális ragozott alakok könnyebben detektálhatóak (ékezetessé vált vagy megváltozott szótöveket is detektálhatunk velük). 
 Az **elgépelt** formákat az osztály nem az eredeti, hanem egy hasonló logika alapján átalakított szöveggel veti össze találatokért. 
