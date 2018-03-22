@@ -22,6 +22,7 @@ Synonyms of certain expressions will be matched as a single intent, so you only 
 | `lara.entities.cocktail()` | Cocktail party tricks to show off your Chatbot's abilities | `random, random_coin, random_dice, random_card, timer_add, timer_remove, calendar_info, calendar_add, calendar_remove, calendar_modify, calendar_date, calendar_day, weather, weather_rain, weather_snow, weather_sunny, news, joke, summary, zodiac, translate, shop, music, sing, directions` |
 | `lara.entities.popculture()` | Common cyberpunk/Sci-Fi android/robot/AI pop culture references | `turing, matrix, terminator, mrrobot, bladerunner, spaceodyssey, starwars, drwho, undertale, portal, mgs, systemshock, deusex, jarvis, google, alexa, siri, cortana, gits, dragonball, evangelion, flcl, cowboybebop, megaman, chobits, kizunaai, hatsunemiku, astroboy, onepunchman, doraemon, her, tron, rickmorty, knightrider` |
 | `lara.entities.emoji()` | Matches common smileys and emojis and returns the type of feelings they represent | `like, dislike, happiness, sadness, laughter, love, surprise, anger, discomfort, confusion, tiredness` |
+| `lara.entities.disallow()` | Words you wouldn't ever want your ChatBot to accidentally say, have them pop up in retrieved search results or allow as usernames, etc. | `obscene, racist, erotic, unpleasant` |
 
 Some named entities (commands and smalltalk) might give false positive if used out of context. It is recommended that you build your Chatbot in a way, that responding to more important intents has a higher priority. 
 
