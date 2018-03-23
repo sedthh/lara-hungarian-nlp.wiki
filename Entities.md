@@ -14,7 +14,7 @@ Synonyms of certain expressions will be matched as a single intent, so you only 
 
 | Collection | Matches the following | Possible intents returned |
 | ---         | ---     | ---     |
-| `lara.entities.common()` | Common entities for Chatbot conversations | `yes, no, hi, bye, thx, pls, welks, sorry, lol, nvm, help, command, question, conditional, profanity, welldone, dontknow, dontunderstand` |
+| `lara.entities.common()` | Common entities for Chatbot conversations | `yes, no, hi, bye, thx, pls, welks, sorry, lol, nvm, help, again, command, question, conditional, profanity, welldone, dontknow, dontunderstand` |
 | `lara.entities.commands()` | Common menu commands for Chatbot conversations | `ok, cancel, next, back, save, open, delete, exit, options, menu, login, logout, error, search, undo, redo, restart, play, stop, pause, resume, skip, snooze, volume_up, volume_down, mute, unmute` |
 | `lara.entities.counties()` | Hungarian counties and county seats | `bacs-kiskun, baranya, bekes, borsod-abauj-zemplen, csongrad, fejer, gyor-moson-sopron, hajdu-bihar, heves, jasz-nagykun-szolnok, komarom-esztergom, nograd, pest, somogy, szabolcs-szatmar-bereg, tolna, vas, veszprem, zala` |
 | `lara.entities.dow()` | Days of the week. Will also match `hetvege` or `hetkoznap` when matching a day. | `ma, holnap, holnaputan, tegnap, tegnapelott, hetfo, kedd, szerda, csutortok, pentek, szombat, vasarnap, hetkoznap, hetvege` |
