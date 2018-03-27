@@ -17,32 +17,14 @@ Lara comes with a handful of NLP functions that can be used for information retr
 | `lara.nlp.is_consonant(letter)` | Returns True if the letter is a consonant. Returns False otherwise. |
 | `lara.nlp.vowel_ending(word)` | Returns True if word ends with a vowel. Returns False otherwise. |
 | `lara.nlp.consonant_ending(word)` | Returns True if word ends with a consonant. Returns False otherwise. |
-| `lara.nlp.number_of_words(text)` | Returns number of words in text, based on the words received from the tokenizer function. |
+| `lara.nlp.number_of_sentences(text)` | Returns number of sentences in text, based on the sentencens received from the `sent_tokenize()` function. |
+| `lara.nlp.number_of_words(text)` | Returns number of words in text, based on the words received from the `tokenize()` function. |
 | `lara.nlp.crop_text(text,limit=100,end='...',reverse=False)` | Returns a maximum of **limit** letters without cutting words in half. If the returned text is longer than the maximum number of letters allowed, the **end** string will be attached to the text. If **reverse** is True, the function will start from the end of the text and add the **end** string to the beggining if needed. |
-| `lara.nlp.tokenizer(text)` | Returns words in text as a list. Note that this function only uses regular expressions. |
+| `lara.nlp.tokenize(text)` | Returns words in text as a list. Note that this function only uses regular expressions. |
 | `lara.nlp.is_gibberish(text)` | Returns True if text is most likely just gibberish. |
-| `lara.nlp.strip_context(text,[context="search\|request\|mail"],[including=None])` | Removes words from text that are unimportant based on ceontext. If **context** is set to "search", words regarding search commands are removed, so the rest of the text could be used as a clean search query. If **context** is set to "request", common words used for making a request are removed from the text, cleaning the query. If **context** is set to "mail", common formalities used in e-mails will be removed from the query. The optional **including** variable can be either a regular expression or a string used as a regular expression. If set, matching words characters will also be removed from the text.** See example below.** |
 | `lara.nlp.remove_stopwords(text,negation=True)` | Removes common Hungarian stopwords from text. If **negation** is True, the words ne, nem, se, sem, semmi, hanem will also be removed. |
 | `lara.nlp.ngram(tokens,[n=2])` | Returns list of ngrams generated from the list of **tokens** provided. |
-
-An example for the `lara.nlp.strip_context(text,[context="search\|request\|mail"],[including=None])` function:
-
-```python
-from lara import parser, entities, nlp
-
-user_text		= 'Keress rá arra, hogy a dolmányos gödlicét mivel kell etetni!'
-	
-commands		= entities.commands()
-commands_match		= parser.Intents(commands).match_set(user_text)
-
-if 'search' in commands_match:
-	print('Keressek rá erre?') 
-	keywords		= nlp.strip_context(user_text,"search")
-	print('"',keywords,'"')
-
->>> Keressek rá erre?
->>> " dolmányos gödlicét etetni "
-```
+| `lara.nlp.sent_tokenize(text)` | Returns sentences in text as a list. Note that this function only uses regular expressions. |
 
 Further NLP functions to retrieve the rhythmic structure of Hungarian verse lines, because why not:
 
