@@ -47,7 +47,7 @@ A `typo_` előtagú változók az előtag nélküli párjaikból, automatikusan 
 | `without` | [] | További intenció **dictionary**k definiálhatóak, amelyek megtalálásakor a tulajdonos intenció nem kap pontot (függetlenül attól, hogy milyen értékű `score` volt hozzá beállítva). Szintén csak egy mélységig ellenőriz. Ha itt nincs külön `score` definiálva, akkor bármely definiált intenció megtalálása esetén nem kapunk találatot. |
 | `ignorecase` | True | Figyelmen kívül hagyja-e a kis-, és nagybetűk közötti különbséget a `stem` változóban. Hasznos tulajdonnevek vagy mozaikszavak megadásánál. |
 | `boundary` | True (`wordclass`:"emoji" esetén False) | Ritka esetekben, speciális "regex" stem deklarálásánál lehet hasznos: ha True, akkor a deklarációt r'\b' kapcsolók közé teszi automatikusan, egyébként nem teszi hozzá a plusz reguláris kifejezést. |
-| `max_words` | 0 | Amennyiben az értéke 0-nál nagyobb, csak akkor fogad el találatot, ha a szövegben lévő szavak (emoji-k nem számítanak) száma nem nagyobb az itt megadott értéknél. Nagyobb korpusz esetén célszerű mondatonként ellenőrizni az ilyen típusú találatok meglétét. |
+| `max_words` | 0 | Amennyiben az értéke 0-nál nagyobb, csak akkor fogad el találatot, ha a szövegben lévő szavak (emoji-k nem számítanak) száma nem nagyobb az itt megadott értéknél. 1 a minimális érték, mivel magának a keresendő szónak amúgy is benne kell lennie a szövegben. Nagyobb korpusz esetén célszerű mondatonként ellenőrizni az ilyen típusú találatok meglétét. |
 
 **Elgépelt** megfelelőhöz tartozó, automatikusan generált attribútumok (ezek manuálisan felülírhatók deklarációkor, azon ritka esetekben, amikor indokolt) :
 
