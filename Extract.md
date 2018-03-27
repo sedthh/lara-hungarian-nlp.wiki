@@ -28,12 +28,3 @@ Some functions will automatically convert Hungarian word representations of numb
 | `example.smileys()` | Returns a `list` of extracted common ASCII smileys (does not match emojis). | | |
 | `example.times([normalize=True,convert=True,current=-1])` | Returns `list` of valid times. Hours and minutes must be numbers. Takes current time into account to solve ambiguous declarations. (You can turn this feature off, by setting `current=0` or override the user's datetime by passing your own hour value, like `current=23`) | If normalized, "holnap délután fél 2 után 7 perccel" would return ["13:37"] | "nyolc perccel háromnegyed kettő előtt" would return ["13:37"] if both normalize and convert are `True` |
 | `example.urls()` | Returns `list` of extracted valid URLs. | | |
-
-
-Other functions for text processing:
-
-| Function | Description |
-| ---         | ---     |
-| `example.hasDigits()` | `True` if text contains any digits, `False` otherwise. |
-| `example.number_of_words()` | Returns number of words in text, based on the words received from the tokenizer function. |
-| `example.tokenizer()` | Returns words in text as a list. Note that this function only uses regular expressions. |
