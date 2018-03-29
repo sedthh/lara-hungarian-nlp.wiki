@@ -23,6 +23,7 @@ Synonyms of certain expressions will be matched as a single intent, so you only 
 | `lara.entities.popculture()` | Common cyberpunk/Sci-Fi android/robot/AI pop culture references | `turing, matrix, terminator, mrrobot, bladerunner, spaceodyssey, starwars, drwho, undertale, portal, mgs, systemshock, deusex, jarvis, google, alexa, siri, cortana, gits, dragonball, evangelion, flcl, cowboybebop, megaman, chobits, kizunaai, hatsunemiku, astroboy, onepunchman, doraemon, her, tron, rickmorty, knightrider` |
 | `lara.entities.emoji()` | Matches common smileys and emojis and returns the type of feelings they represent | `like, dislike, happiness, sadness, laughter, love, surprise, anger, discomfort, confusion, tiredness, seduction` |
 | `lara.entities.disallow()` | Words you wouldn't ever want your ChatBot to accidentally say, have them pop up in retrieved search results or allow as usernames, etc. | `obscene, racist, erotic, unpleasant` |
+| `lara.entities.tone()` | Detects whether user sends his or her questions in a formal or informal way | `formal, informal` |
 
 Some named entities (commands and smalltalk) might give false positive if used out of context. It is recommended that you build your Chatbot in a way, that responding to more important intents has a higher priority. 
 
