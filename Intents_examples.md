@@ -51,12 +51,12 @@ print(hasonul_test.match("Azt nem lehet megenni."))
 >>> {'enni': 2}
 ```
 
-*Előfordulhat, hogy szókapcsolatok megtalálására van szükségünk a szándékok értelmezéséhez. Ebben az esetben a "with" változóban további szándékokat, szavakat definiálhatunk. A pontozás beállításával definiálhatunk olyan eseteket is, amikor egy szó önmagában állva nem elegendő, de más szavakkal együtt már elfogadottá válik.*
+*Előfordulhat, hogy szókapcsolatok megtalálására van szükségünk a szándékok értelmezéséhez. Ebben az esetben a `inc` változóban további szándékokat, szavakat definiálhatunk. A pontozás beállításával definiálhatunk olyan eseteket is, amikor egy szó önmagában állva nem elegendő, de más szavakkal együtt már elfogadottá válik.*
 ```python
 import lara
 egyutt_intents	= {
 	"jo_ido"	: [{"stem":"jó","wordclass":"adjective",
-				"with":[{"stem":"idő","wordclass":"noun","affix":["járás"]}, {"stem":"meleg","wordclass":"adjective"}]}]
+				"inc":[{"stem":"idő","wordclass":"noun","affix":["járás"]}, {"stem":"meleg","wordclass":"adjective"}]}]
 }
 egyutt_test		= lara.parser.Intents(egyutt_intents)
 print(egyutt_test.match("Jó.")) # nem veszi figyelembe
@@ -81,8 +81,8 @@ print(egyutt_test.match("Jó meleg az időjárás.")) # dupla pont
 import lara
 kulon_intents	= {
 	"jobb_ido"	: [{"stem":"jó","wordclass":"adjective",
-				"with":[{"stem":"idő","wordclass":"noun","affix":["járás"]}, {"stem":"meleg","wordclass":"adjective"}],
-				"without":[{"stem":"este","wordclass":"noun"}]}]
+				"inc":[{"stem":"idő","wordclass":"noun","affix":["járás"]}, {"stem":"meleg","wordclass":"adjective"}],
+				"exc":[{"stem":"este","wordclass":"noun"}]}]
 }
 kulon_test		= lara.parser.Intents(kulon_intents)
 print(kulon_test.match("Jó."))  # nem veszi figyelembe
