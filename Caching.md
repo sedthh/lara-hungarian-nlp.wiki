@@ -12,7 +12,7 @@ short	= {
 long		= str(parser.Intents(short)) # the contents of "short" are updated
 print(long)
 
->>> {"pelda": [{"stem": "p\u00e9lda", "wordclass": "noun", "typo_stem": "pelda", "prefix": "", "typo_prefix": "", "affix": "", "typo_affix": "", "match_stem": true, "ignorecase": true, "boundary": true, "with": [], "score": 1, "without": [], "typo_score": 1, "pattern": "(?:p\\\u00e9lda{1,2})(?i)a?i?n?(?:[a\u00e1e\u00e9io\u00f3\u00f6\u0151u\u00fa\u00fc]?[djknmrst])?(?:[abjhkntv]?[a\u00e1e\u00e9io\u00f3\u00f6\u0151u\u00fa\u00fc]?[lgkntz]?)?(?:[ae][kt])?", "typo_pattern": "(?:p(?:eld|led|edl)(?:a))(?i)a?i?n?(?:[aeiou]?[djknmrst])?(?:[abjhkntv]?[aeiou]?[lgkntz]?)?(?:[ae][kt])?"}]}
+>>> {"pelda": [{"stem": "p\u00e9lda", "wordclass": "noun", "typo_stem": "pelda", "prefix": "", "typo_prefix": "", "affix": "", "typo_affix": "", "match_stem": true, "ignorecase": true, "boundary": true, "inc": [], "score": 1, "exc": [], "typo_score": 1, "pattern": "(?:p\\\u00e9lda{1,2})(?i)a?i?n?(?:[a\u00e1e\u00e9io\u00f3\u00f6\u0151u\u00fa\u00fc]?[djknmrst])?(?:[abjhkntv]?[a\u00e1e\u00e9io\u00f3\u00f6\u0151u\u00fa\u00fc]?[lgkntz]?)?(?:[ae][kt])?", "typo_pattern": "(?:p(?:eld|led|edl)(?:a))(?i)a?i?n?(?:[aeiou]?[djknmrst])?(?:[abjhkntv]?[aeiou]?[lgkntz]?)?(?:[ae][kt])?"}]}
 ```
 Generating the missing values and the regular expressions takes time. You can save the output and reuse it for other Intents instances. 
 
