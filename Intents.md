@@ -39,12 +39,12 @@ A `typo_` előtagú változók az előtag nélküli párjaikból, automatikusan 
 
 | Tulajdonság | Alapértelmezett érték | Magyarázat |
 | ---         | ---     | ---     |
-| `score` | 1 (0 ha `with` elem is definiálva van) | Minden **alapértelemzett** találat esetén a megadott értékkel növeli meg az intenció pontszámát. Egy intencióra, ha egyszerre található meg **alapértelmezett** és **elgépelt** találat a szövegen belül, akkor kiértékeléskor a `score` és a `typo_score` együttes értékét kapja az intenció. |
+| `score` | 1 (0 ha `inc` elem is definiálva van) | Minden **alapértelemzett** találat esetén a megadott értékkel növeli meg az intenció pontszámát. Egy intencióra, ha egyszerre található meg **alapértelmezett** és **elgépelt** találat a szövegen belül, akkor kiértékeléskor a `score` és a `typo_score` együttes értékét kapja az intenció. |
 | `prefix` |  [] (de `wordclass`:"verb" esetén gyakori igekötőket, `wordclass`:"adjective" esetén a leg és legesleg előtagokat fogja tartalmazni) | Keresendő előtagok string **list**ája. Összetett főneveknél is alkalmazható. |
 | `affix` |  [] | Az elfogadott utótagok string **list**ája. Összetett szavaknál használandó. Vigyázzunk arra, hogy a **list**ában olyan további elemeket adjunk meg, amelyek nem változtatják meg a szófajt. |
 | `match_stem` |  True | **Boolean** érték, ami azt adja meg, hogy a  `stem` változóban megadott morfémát önmagában állva is elfogadja-e az osztály találatként. **False** esetén csak a ragozott alakokat, "affix"-szel álló alakokat és/vagy "prefix"-szel álló alakokat fogad el. |
-| `with` | [] | További intenció **dictionary**k definiálhatóak az együttjárások pontozásához. Csak egy mélységig ellenőriz az osztály, tehát az itt deklarált további intenciók `with` tulajdonságait már nem veszi figyelembe pontozásnál. Amennyiben az eredeti `stem` nem lett megtalálva, az itt megtalált, további `stem` deklarációk sem lesznek figyelembe véve. Ha itt nincs külön `score` definiálva, akkor bármely definiált intenció megtalálása találatot jelent. |
-| `without` | [] | További intenció **dictionary**k definiálhatóak, amelyek megtalálásakor a tulajdonos intenció nem kap pontot (függetlenül attól, hogy milyen értékű `score` volt hozzá beállítva). Szintén csak egy mélységig ellenőriz. Ha itt nincs külön `score` definiálva, akkor bármely definiált intenció megtalálása esetén nem kapunk találatot. |
+| `inc` | [] | Including rövidítése. További intenció **dictionary**k definiálhatóak az együttjárások pontozásához. Csak egy mélységig ellenőriz az osztály, tehát az itt deklarált további intenciók `inc` tulajdonságait már nem veszi figyelembe pontozásnál. Amennyiben az eredeti `stem` nem lett megtalálva, az itt megtalált, további `stem` deklarációk sem lesznek figyelembe véve. Ha itt nincs külön `score` definiálva, akkor bármely definiált intenció megtalálása találatot jelent. |
+| `exc` | [] | Excluding rövidítése. További intenció **dictionary**k definiálhatóak, amelyek megtalálásakor a tulajdonos intenció nem kap pontot (függetlenül attól, hogy milyen értékű `score` volt hozzá beállítva). Szintén csak egy mélységig ellenőriz. Ha itt nincs külön `score` definiálva, akkor bármely definiált intenció megtalálása esetén nem kapunk találatot. |
 | `ignorecase` | True | Figyelmen kívül hagyja-e a kis-, és nagybetűk közötti különbséget a `stem` változóban. Hasznos tulajdonnevek vagy mozaikszavak megadásánál. |
 | `boundary` | True (`wordclass`:"emoji" esetén False) | Ritka esetekben, speciális "regex" stem deklarálásánál lehet hasznos: ha True, akkor a deklarációt r'\b' kapcsolók közé teszi automatikusan, egyébként nem teszi hozzá a plusz reguláris kifejezést. |
 | `max_words` | 0 | Amennyiben az értéke 0-nál nagyobb, csak akkor fogad el találatot, ha a szövegben lévő szavak (emoji-k nem számítanak) száma nem nagyobb az itt megadott értéknél. 1 a minimális érték, mivel magának a keresendő szónak amúgy is benne kell lennie a szövegben. Nagyobb korpusz esetén célszerű mondatonként ellenőrizni az ilyen típusú találatok meglétét. |
@@ -86,7 +86,7 @@ A példány létrejöttekor az alábbi funkciók érhetők el:
 | `example.match(text="...",[zeros=False])` | Egyezések keresése a megadott szövegben. Egy **dictionary**-vel tér vissza, amely `"intent" : score` párokat tartalmaz, olyan elemekből, ahol a `score` 0-nál nagyobb volt. Ha a `zeros` értéke True, akkor a nullás `score`-t kapott elemek is benn maradnak a **dictionary**-ben. |
 | `example.match_set(text="...")` | Ugyanaz, mint az előző, de **set**-tel tér vissza. Kevesebb erőforrást használ, mert 0-nál magasabb `score` után továbblép a következő elemre. |
 | `example.match_best(text="...",[n=1])`  | Egy olyan **dictionary**-vel tér vissza, ami csak az utolsó `n` legnagyobb `score`-ral rendelkező értékpárt tartalmazza. Ha kevesebb, mint `n` elem lett megtalálva, akkor mindet visszaadja. Azonos `score`-ú elemek esetén nem ajánlott a használata. |
-| `example.clean(text="...")` | Eltávolítja az egyező részeket a szövegből. Figyelembe veszi mind a `with`, mind a `without` deklarációkat, de az itt megadott elemeket nem távolítja el. A `score` értékeket nem veszi figyelembe törlésnél, csak a találat meglétét. |
+| `example.clean(text="...")` | Eltávolítja az egyező részeket a szövegből. Figyelembe veszi mind a `inc`, mind a `exc` deklarációkat, de az itt megadott elemeket nem távolítja el. A `score` értékeket nem veszi figyelembe törlésnél, csak a találat meglétét. |
 
 A megadott intenciók alapértelmezetten még feldolgozódnak úgy, hogy biztosan használhatóak legyenek az egyezések keresésénél. 
 
@@ -101,7 +101,7 @@ Az str() függvény már a feldolgozott elemeket adja vissza (nem a felhasznál�
 
 ## Tippek és trükkök
 - Több, különböző attribútum megadásával jobban körülhatárolható, hogy mely ragozott formákat, milyen kontextusban szeretnénk megtalálni.
-- Szótöveken kívül, saját reguláris kifejezések is megadhatóak `stem`-ként a `with` és `without` attribútumok esetén is.
+- Szótöveken kívül, saját reguláris kifejezések is megadhatóak `stem`-ként a `inc` és `exc` attribútumok esetén is.
 - `prefix` és `affix` elemek egyszerre megadhatóak.
 - Amennyiben a ragozás megváltoztatná a megadott szótövet, adjunk meg további elemeket az intenció listában és deklaráljunk a `"match_stem" : False` attribútummal olyan formákat, amelyeket önállóan állva nem, de ragozott formában már hajlandóak vagyunk találatként elfogadni. 
 - Amennyiben nem vagyunk biztosak abban, hogy egy adott formát a deklarációink alapján egyezésként detektálnak-e majd a funkciók, próbáljuk ki manuálisan. 
