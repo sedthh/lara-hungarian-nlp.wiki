@@ -20,7 +20,7 @@ Wiki articles marked with 🇭🇺 are in Hungarian language.
 - [About the Intents Class](https://github.com/sedthh/lara-hungarian-nlp/wiki/Intents/) 🇭🇺 (lara.parser)
 - [About the Extract Class](https://github.com/sedthh/lara-hungarian-nlp/wiki/Extract/) (lara.parser)
 - [List of NLP functions](https://github.com/sedthh/lara-hungarian-nlp/wiki/NLP/) (lara.nlp)
-- [The Tippmix Stemmer Explained](https://github.com/sedthh/lara-hungarian-nlp/wiki/Tippmix/) (lara.tippmix)
+- [The Tippmix Stemmer Explained](https://github.com/sedthh/lara-hungarian-nlp/wiki/Stemmer/) (lara.stemmer)
 - [List of Common Entities](https://github.com/sedthh/lara-hungarian-nlp/wiki/Entities/) (lara.entities)
 - [Advanced Caching](https://github.com/sedthh/lara-hungarian-nlp/wiki/Caching/) (lara.parser)
 
