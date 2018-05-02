@@ -20,22 +20,9 @@ Az alábbi szófajok adhatók meg a `wordclass` változóban:
 
 Az NLTK tagsetjével való kompatibilitás megőrzéséhez ADJ, NOUN és VERB érétékek is megadhatóak.
 
-### Találati pontosság növelése
-
-Chatbotokkal történő kommunikáció esetén a felhasználók ritkán figyelnek a helyesírásra. Emiatt az osztály a találatok során engedékenyebb: a megadott Intents elemet és annak valamilyen lehetséges **elgépelt** formáját is keresni fogja a szövegben. A találatok finomítása érdekében tehát a megadott tulajdonságok alapján generálódik egy **alapértelmezett** és egy **elgépelt** forma is, amit az osztály két különböző, helyes találtként értékelhet. Az **elgépelt**forma az **alapértelmezetten** megadott formából jön létre: 
-- Az osztály kicseréli az ékezetes betüket az ékezet nélküli megfelelőire (távolabb->tavolabb) valamint eltávolítja a vesszőket.
-- Az egymás után egynél többször megjelenő karakterekből az ismétlődéseket törli (tavolabb->tavolab). 
-- Engedélyezi két karakter felcserélését (3-nál hosszabb szavak esetén), mint helyesírási hibát, amennyiben az nem az első vagy az utolsó karakter (tavolab -> tavloab).
-- Amennyiben a `stem` szóközt tartalmazott, az egybeírt vagy kötőjellel írt formákat is elfogadja (jó éjt->joejt).
-
-Az **elgépelt** formák segítségével egyes, speciális ragozott alakok könnyebben detektálhatóak (ékezetessé vált vagy megváltozott szótöveket is detektálhatunk velük). 
-Az **elgépelt** formákat az osztály nem az eredeti, hanem egy hasonló logika alapján átalakított szöveggel veti össze találatokért. 
-
 ### További attribútumok
 
 Amennyiben valamelyik tulajdonság (a `stem` kulcson kívül) nincs megadva, a hozzátartozó alapértelmezett értéket fogja kapni az Intents objektum eleme. 
-
-A `typo_` előtagú változók az előtag nélküli párjaikból, automatikusan generálódnak, definiálásuk csak nagyon ritka esetekben indokolt. A `typo_` előtagú változók a gyakori elgépelések (dupla karakterek helyett csak egy gépelése, ékezetek elhagyása, két karakter felcserélése, vagy ragozás folyamán ékezetessé vált szótövek, stb.) esetén is találatot ad(hat)nak.
 
 | Tulajdonság | Alapértelmezett érték | Magyarázat |
 | ---         | ---     | ---     |
@@ -49,7 +36,20 @@ A `typo_` előtagú változók az előtag nélküli párjaikból, automatikusan 
 | `boundary` | True (`wordclass`:"emoji" esetén False) | Ritka esetekben, speciális "regex" stem deklarálásánál lehet hasznos: ha True, akkor a deklarációt r'\b' kapcsolók közé teszi automatikusan, egyébként nem teszi hozzá a plusz reguláris kifejezést. |
 | `max_words` | 0 | Amennyiben az értéke 0-nál nagyobb, csak akkor fogad el találatot, ha a szövegben lévő szavak (emoji-k nem számítanak) száma nem nagyobb az itt megadott értéknél. 1 a minimális érték, mivel magának a keresendő szónak amúgy is benne kell lennie a szövegben. Nagyobb korpusz esetén célszerű mondatonként ellenőrizni az ilyen típusú találatok meglétét. |
 
-**Elgépelt** megfelelőhöz tartozó, automatikusan generált attribútumok (ezek manuálisan felülírhatók deklarációkor, azon ritka esetekben, amikor indokolt) :
+### Találati pontosság növelése
+
+Chatbotokkal történő kommunikáció esetén a felhasználók ritkán figyelnek a helyesírásra. Emiatt az osztály a találatok során engedékenyebb: a megadott Intents elemet és annak valamilyen lehetséges **elgépelt** formáját is keresni fogja a szövegben. A találatok finomítása érdekében tehát a megadott tulajdonságok alapján generálódik egy **alapértelmezett** és egy **elgépelt** forma is, amit az osztály két különböző, helyes találtként értékelhet. Az **elgépelt**forma az **alapértelmezetten** megadott formából jön létre: 
+- Az osztály kicseréli az ékezetes betüket az ékezet nélküli megfelelőire (távolabb->tavolabb) valamint eltávolítja a vesszőket.
+- Az egymás után egynél többször megjelenő karakterekből az ismétlődéseket törli (tavolabb->tavolab). 
+- Engedélyezi két karakter felcserélését (3-nál hosszabb szavak esetén), mint helyesírási hibát, amennyiben az nem az első vagy az utolsó karakter (tavolab -> tavloab).
+- Amennyiben a `stem` szóközt tartalmazott, az egybeírt vagy kötőjellel írt formákat is elfogadja (jó éjt->joejt).
+
+Az **elgépelt** formák segítségével egyes, speciális ragozott alakok könnyebben detektálhatóak (ékezetessé vált vagy megváltozott szótöveket is detektálhatunk velük). 
+Az **elgépelt** formákat az osztály nem az eredeti, hanem egy hasonló logika alapján átalakított szöveggel veti össze találatokért. 
+
+A `typo_` előtagú attribútumok, az előtag nélküli párjaikból, automatikusan generálódnak, definiálásuk csak nagyon ritka esetekben indokolt. A `typo_` előtagú változók a gyakori elgépelések (dupla karakterek helyett csak egy gépelése, ékezetek elhagyása, két karakter felcserélése, vagy ragozás folyamán ékezetessé vált szótövek, stb.) esetén is találatot ad(hat)nak.
+
+**Elgépelt** megfelelőhöz tartozó, automatikusan generált attribútumok a következők (ezek manuálisan felülírhatók deklarációkor, azon ritka esetekben, amikor indokolt) :
 
 | Tulajdonság | Alapértelmezett érték | Magyarázat |
 | ---         | ---     | ---     |
@@ -59,6 +59,7 @@ A `typo_` előtagú változók az előtag nélküli párjaikból, automatikusan 
 | `typo_affix` |  [], egyéni `affix` megadása esetén alapértelmezetten az egyéni `affix` **list**ából generálódik | Az elfogadott **elgépelt** utótagok string **list**ája. Összetett szavaknál használandó. |
 
 A megadott tulajdonságok alapján, inicializáláskor generálódik még egy nem definiálható `pattern` és `typo_pattern` attribútum is, ami egy-egy gyorsítótárazott reguláris kifejezést tartalmaz a szövegen belüli kereséshez.
+
 
 ## Intents elemek keresése a szövegben
 
