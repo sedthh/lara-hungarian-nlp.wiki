@@ -15,7 +15,7 @@ print(stemmer.tippmix(text))
 Note that number of returned stems might be larger than the actual number of words in the text, as the stemmer also separates certain adverb particles. 
 
 # Just asking
-The **just_asking** stemmer can be used to find the stemmed forms of words in interrogative sentences, so you can use them for search queries. You can call **stemmer.just_asking(text)** function the following way:
+The **just_asking** stemmer can be used to find the stemmed forms of words (mostly nouns) in interrogative sentences, so you can use them for search queries (preferably after removing stopwords and question words). You can call **stemmer.just_asking(text)** function the following way:
 
 ```python
 from lara import stemmer
@@ -23,6 +23,37 @@ from lara import stemmer
 print(stemmer.just_asking('Mikor írták az Egri Csillagokat?'))
 print(stemmer.just_asking('Milyen hangot adnak ki a kutyák?'))
 
->>> ['mikor', 'írt', 'az', 'egri', 'csillagok']
+>>> ['mikor', 'írt', 'az', 'egri', 'csillag']
 >>> ['milyen', 'hang', 'ad', 'ki', 'a', 'kuty']
 ```
+
+# Inverse
+Even though it is listed here, the **inverse** function's purpose is to assign common affixes to nouns, in accordance with their vowel harmony. This way it is possible to properly use certain keywords in sentences instead of just listing them:
+
+```python
+from lara import stemmer
+
+fruit	= 'meggy'
+print(stemmer.inverse(fruit,'s'),'pitét kérek')
+print(stemmer.inverse(fruit,'val'),'kérem a pitét')
+print(stemmer.inverse(stemmer.inverse(fruit,'s'),'val'),'vagyok elégedett')
+
+>>> meggyes pitét kérek
+>>> meggyel kérem a pitét
+>>> meggyessel vagyok elégedett
+```
+
+Note that the value _'val'_ would still generate the affix 'gyel' instead of 'gyal'. The function accepts the same affixes for different vowel harmonies and translate them accordingly. Here is the list of accepted affixes:
+
+| Affix | Result |
+| ---         | ---     |
+| `k` | fürdők, meggyek, békák, leányok, tavak, pontyok, tökök, szobrok, házak |
+| `s` | fürdős, meggyes, békás, leányos, tavas, pontyos, tökös, szobros, házas |
+| `t` | fürdőt, meggyet, békát, _leányot_, tavat, pontyot, tököt, szobrot, házat |
+| `i` | fürdői, meggyi, békai, leányi, tavi, pontyi, töki, szobori, házi |
+| `ra, re` | fürdőre, meggyre, békára, leányra, tóra, pontyra, tökre, szoborra, házra |
+| `ból, ből` | fürdőből, meggyből, békából, leányból, tóból, pontyból, tökből, szoborból, házból |
+| `ról, ről` | fürdőről, meggyről, békáról, leányról, tóról, pontyról, tökről, szoborról, házról |
+| `tól, től` | fürdőtől, meggytől, békától, leánytól, tótól, pontytól, töktől, szobortól, háztól |
+| `nak, nek` | fürdőnek, meggynek, békának, leánynak, tónak, pontynak, töknek, szobornak, háznak |
+| `val, vel` | fürdővel, meggyel, békával, leánnyal, tóval, ponttyal, tökkel, szoborral, házzal |
