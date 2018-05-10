@@ -47,13 +47,16 @@ Note that the value _'val'_ would still generate the affix 'gyel' instead of 'gy
 
 | Affix | Result |
 | ---         | ---     |
+| `i` | fürdői, meggyi, békai, leányi, tavi, pontyi, töki, szobori, házi |
 | `k` | fürdők, meggyek, békák, leányok, tavak, pontyok, tökök, szobrok, házak |
 | `s` | fürdős, meggyes, békás, leányos, tavas, pontyos, tökös, szobros, házas |
 | `t` | fürdőt, meggyet, békát, _leányot_, tavat, pontyot, tököt, szobrot, házat |
-| `i` | fürdői, meggyi, békai, leányi, tavi, pontyi, töki, szobori, házi |
+| `ba, be` | fürdőbe, meggybe, békába, tóba, pontyba, tökbe, szoborba, házba |
+| `on, en, ön` | fürdőn, meggyen, békán, leányon, tavon, pontyon, tökön, szoboron, házon (also: Pécsett) |
 | `ra, re` | fürdőre, meggyre, békára, leányra, tóra, pontyra, tökre, szoborra, házra |
+| `ban, ben` | fürdőben, meggyben, békában, tóban, pontyban, tökben, szoborban, házban |
 | `ból, ből` | fürdőből, meggyből, békából, leányból, tóból, pontyból, tökből, szoborból, házból |
+| `nak, nek` | fürdőnek, meggynek, békának, leánynak, tónak, pontynak, töknek, szobornak, háznak |
 | `ról, ről` | fürdőről, meggyről, békáról, leányról, tóról, pontyról, tökről, szoborról, házról |
 | `tól, től` | fürdőtől, meggytől, békától, leánytól, tótól, pontytól, töktől, szobortól, háztól |
-| `nak, nek` | fürdőnek, meggynek, békának, leánynak, tónak, pontynak, töknek, szobornak, háznak |
 | `val, vel` | fürdővel, meggyel, békával, leánnyal, tóval, ponttyal, tökkel, szoborral, házzal |
