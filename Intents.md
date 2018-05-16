@@ -108,3 +108,4 @@ Az str() függvény már a feldolgozott elemeket adja vissza (nem a felhasznál�
 - Amennyiben a ragozás megváltoztatná a megadott szótövet, adjunk meg további elemeket az intenció listában és deklaráljunk a `"match_stem" : False` attribútummal olyan formákat, amelyeket önállóan állva nem, de ragozott formában már hajlandóak vagyunk találatként elfogadni. 
 - Amennyiben nem vagyunk biztosak abban, hogy egy adott formát a deklarációink alapján egyezésként detektálnak-e majd a funkciók, próbáljuk ki manuálisan. 
 - Ha valamilyen gépi tanulási rendszerhez használjuk a Lara funkcióit, célszerű új verziók megjelenésével magát a generált modelleket is frissíteni.
+- Gyorsítótárazásról [ezen a lapon olvashatsz](https://github.com/sedthh/lara-hungarian-nlp/wiki/Caching/). 
