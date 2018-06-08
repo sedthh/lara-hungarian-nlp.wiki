@@ -21,7 +21,7 @@ Most of the NLP functions are for tokenizing and cleaning texts from artifacts. 
 | `lara.nlp.remove_line_breaks(text, [replace=''])` | Removes line breaks from text. |
 | `lara.nlp.remove_punctuation(text, [replace=''])` | Removes punctuation from text. |
 | `lara.nlp.remove_smileys(text)` | Removes common smileys from text (does not remove emojis). |
-| `lara.nlp.remove_space_between_numbers(text,[replace=''])` | Removes whitespaces and hyphens between numbers (useful for aprsing phone numbers). |
+| `lara.nlp.remove_spaces_between_numbers(text,[replace=''])` | Removes whitespaces and hyphens between numbers (useful for parsing phone numbers). |
 | `lara.nlp.remove_stopwords(text,negation=True)` | Removes common Hungarian stopwords from text. If **negation** is True, the words ne, nem, se, sem, semmi, hanem will also be removed. |
 | `lara.nlp.remove_urls(text,[replace=''])` | Removes valid URLs from text. |
 | `lara.nlp.sent_tokenize(text)` | Returns sentences in text as a list. Note that this function only uses regular expressions. |
