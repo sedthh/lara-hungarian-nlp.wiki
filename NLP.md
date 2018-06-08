@@ -5,6 +5,7 @@ Most of the NLP functions are for tokenizing and cleaning texts from artifacts. 
 
 | Function | Description |
 | ---         | ---     |
+| `lara.nlp.az(word)` | Returns either 'a' or 'az' based on the first character of the word. Works with numbers also. |
 | `lara.nlp.crop_text(text,limit=100,end='...',reverse=False)` | Returns a maximum of **limit** letters without cutting words in half. If the returned text is longer than the maximum number of letters allowed, the **end** string will be attached to the text. If **reverse** is True, the function will start from the end of the text and add the **end** string to the beggining if needed. |
 | `lara.nlp.is_vowel(letter)` | Returns True if the letter is a vowel (vowels with accents return True also). Returns False otherwise. |
 | `lara.nlp.is_consonant(letter)` | Returns True if the letter is a consonant. Returns False otherwise. |
