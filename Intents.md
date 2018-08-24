@@ -4,7 +4,8 @@ Ez a szócikk a lara.parser.Intents() osztály használatát mutatja be, amellye
 
 ## Intents elemek definiálása
 
-Minden intenció elemnek tartalmaznia kell minimum egy `stem` változót, amiben a ragozatlan szótő, morféma kell, hogy álljon **string**ként.  A `stem` változóban, főnevek és melléknevek esetén a ragozatlan szótövet kell megadni, igék esetén viszont **tőmorfémákat, vagy az E/3 alanyi ragozott**, azaz a legrövidebb formát kell megadni. Tehát `{"stem":"nézni","wordclass":"verb"}` ❌ helyett a `{"stem":"néz","wordclass":"verb"}` ✔️ lesz a helyes!
+Minden intenció elemnek tartalmaznia kell minimum egy `stem` változót, amiben a ragozatlan szótő, morféma kell, hogy álljon **string**ként.  A `stem` változóban, főnevek és melléknevek esetén a ragozatlan szótövet kell megadni, igék esetén viszont **tőmorfémákat, vagy az E/3 alanyi ragozott**, azaz a legrövidebb formát kell megadni. Tehát `{"stem":"nézni","wordclass":"verb"}` ❌ helyett a `{"stem":"néz","wordclass":"verb"}` ✔️ lesz a helyes! 
+Ez azért hasznos, mert így olyan morfémák is megadhatóak, amelyek "ni" képző hozzáadása után sem lennének valós főnévi igenevek (például: "enni" és "eszni" helyett az "en" és "esz" morfémákat kell külön megadni).
 
 ### Wordclass attribútum
 Az alábbi szófajok adhatók meg a `wordclass` változóban:
@@ -42,6 +43,7 @@ Chatbotokkal történő kommunikáció esetén a felhasználók ritkán figyelne
 - Az osztály kicseréli az ékezetes betüket az ékezet nélküli megfelelőire (távolabb->tavolabb) valamint eltávolítja a vesszőket.
 - Az egymás után egynél többször megjelenő karakterekből az ismétlődéseket törli (tavolabb->tavolab). 
 - Engedélyezi két karakter felcserélését (3-nál hosszabb szavak esetén), mint helyesírási hibát, amennyiben az nem az első vagy az utolsó karakter (tavolab -> tavloab).
+- Engedélyezi egy-egy karakter kihagyását (5-nél hosszabb szavak esetén), mint helyesírási hibát, amennyiben az nem az első vagy utolsó karakter (tavolab -> tavlab) de ilyenkor további karakter felcserélést már nem engedélyez.
 - Amennyiben a `stem` szóközt tartalmazott, az egybeírt vagy kötőjellel írt formákat is elfogadja (jó éjt->joejt).
 
 Az **elgépelt** formák segítségével egyes, speciális ragozott alakok könnyebben detektálhatóak (ékezetessé vált vagy megváltozott szótöveket is detektálhatunk velük). 
